@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Profi feladat delegációs felület tulajdonosoknak és alkalmazottaknak."
+    />
+    <title>Delego Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Oldalsáv">
+        <a class="brand" href="#" aria-label="Delego Pro kezdőlap">
+          <span class="brand-mark">D</span>
+          <span>
+            <strong data-i18n="app.name">Delego Pro</strong>
+            <small data-i18n="app.subtitle">Feladatirányítás</small>
+          </span>
+        </a>
+
+        <section class="profile-panel" aria-labelledby="login-title">
+          <div>
+            <p class="eyebrow" data-i18n="login.eyebrow">Belépett felhasználó</p>
+            <h2 id="login-title" data-i18n="login.title">Nézet váltása</h2>
+          </div>
+          <label class="select-label" for="userSelect" data-i18n="login.userLabel">Felhasználó</label>
+          <select id="userSelect"></select>
+          <p id="roleNote" class="role-note"></p>
+        </section>
+
+        <nav class="side-nav" aria-label="Fő navigáció">
+          <a class="is-active" href="#dashboard" data-i18n="nav.dashboard">Dashboard</a>
+          <a href="#tasks" data-i18n="nav.tasks">Feladatok</a>
+          <a href="#team" data-i18n="nav.team">Csapat</a>
+          <a href="#new-task" data-i18n="nav.newTask">Új feladat</a>
+        </nav>
+
+        <section class="owner-tools" id="ownerTools">
+          <p class="eyebrow" data-i18n="ownerFocus.eyebrow">Tulajdonosi fókusz</p>
+          <div id="ownerFocusList" class="focus-list"></div>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="hero.eyebrow">Céges feladatközpont</p>
+            <h1 id="heroTitle">Átlátható munka, tiszta prioritások.</h1>
+            <p id="heroCopy" class="hero-copy">
+              Tulajdonosként minden feladatot látsz, alkalmazottként csak a rád osztott munkát.
+            </p>
+          </div>
+          <button id="resetDemo" class="ghost-button" type="button" data-i18n="actions.resetDemo">Demó visszaállítása</button>
+        </header>
+
+        <section class="metric-grid" id="dashboard" aria-label="Feladat statisztikák">
+          <article class="metric-card metric-total">
+            <span data-i18n="metrics.visible">Összes látható</span>
+            <strong id="metricTotal">0</strong>
+            <small data-i18n="metrics.tasks">feladat</small>
+          </article>
+          <article class="metric-card metric-urgent">
+            <span data-i18n="metrics.urgent">Sürgős</span>
+            <strong id="metricUrgent">0</strong>
+            <small data-i18n="metrics.highPriority">magas prioritás</small>
+          </article>
+          <article class="metric-card metric-due">
+            <span data-i18n="metrics.due">Határidős</span>
+            <strong id="metricDueSoon">0</strong>
+            <small data-i18n="metrics.in48Hours">48 órán belül</small>
+          </article>
+          <article class="metric-card metric-done">
+            <span data-i18n="metrics.done">Kész</span>
+            <strong id="metricDone">0</strong>
+            <small data-i18n="metrics.closedWork">lezárt munka</small>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="task-board" id="tasks" aria-labelledby="tasks-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow" data-i18n="tasks.eyebrow">Prioritási tábla</p>
+                <h2 id="tasks-title" data-i18n="tasks.title">Feladatok</h2>
+              </div>
+              <div class="filters" aria-label="Feladatszűrők">
+                <button class="filter-chip is-active" type="button" data-filter="all" data-i18n="filters.all">Mind</button>
+                <button class="filter-chip" type="button" data-filter="open" data-i18n="filters.open">Nyitott</button>
+                <button class="filter-chip" type="button" data-filter="dueSoon" data-i18n="filters.dueSoon">Közeli határidő</button>
+                <button class="filter-chip" type="button" data-filter="done" data-i18n="filters.done">Kész</button>
+              </div>
+            </div>
+            <div id="taskList" class="task-list"></div>
+          </section>
+
+          <aside class="right-rail">
+            <section class="panel" id="new-task" aria-labelledby="new-task-title">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow" data-i18n="newTask.eyebrow">Delegálás</p>
+                  <h2 id="new-task-title" data-i18n="newTask.title">Új feladat</h2>
+                </div>
+              </div>
+
+              <form id="taskForm" class="task-form">
+                <label>
+                  <span data-i18n="form.titleLabel">Feladat címe</span>
+                  <input id="taskTitle" type="text" data-i18n-placeholder="form.titlePlaceholder" required />
+                </label>
+
+                <label>
+                  <span data-i18n="form.descriptionLabel">Részletek</span>
+                  <textarea
+                    id="taskDescription"
+                    rows="4"
+                    data-i18n-placeholder="form.descriptionPlaceholder"
+                    required
+                  ></textarea>
+                </label>
+
+                <div class="form-row">
+                  <label>
+                    <span data-i18n="form.priorityLabel">Prioritás</span>
+                    <select id="taskPriority">
+                      <option value="high" data-i18n="priority.high">Magas</option>
+                      <option value="medium" data-i18n="priority.medium">Közepes</option>
+                      <option value="low" data-i18n="priority.low">Alacsony</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    <span data-i18n="form.dueDateLabel">Határidő</span>
+                    <input id="taskDueDate" type="datetime-local" required />
+                  </label>
+                </div>
+
+                <fieldset>
+                  <legend data-i18n="form.assigneesLegend">Felelősök</legend>
+                  <div id="assigneeChoices" class="assignee-choices"></div>
+                </fieldset>
+
+                <button class="primary-button" type="submit" data-i18n="actions.createTask">Feladat létrehozása</button>
+                <p id="formHint" class="form-hint"></p>
+              </form>
+            </section>
+
+            <section class="panel" id="team" aria-labelledby="team-title">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow" data-i18n="team.eyebrow">Csapat</p>
+                  <h2 id="team-title" data-i18n="team.title">Kapacitás</h2>
+                </div>
+              </div>
+              <div id="teamList" class="team-list"></div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-card-header">
+          <div>
+            <p class="task-meta"></p>
+            <h3></h3>
+          </div>
+          <span class="priority-badge"></span>
+        </div>
+        <p class="task-description"></p>
+        <div class="task-footer">
+          <div class="avatar-stack"></div>
+          <span class="due-label"></span>
+        </div>
+        <div class="task-actions">
+          <button type="button" data-action="raise"></button>
+          <button type="button" data-action="lower"></button>
+          <button type="button" data-action="status"></button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

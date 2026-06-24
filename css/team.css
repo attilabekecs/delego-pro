@@ -1,0 +1,26 @@
+.team-list {
+  display: grid;
+  gap: 10px;
+}
+
+.team-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.team-row strong,
+.team-row span {
+  display: block;
+}
+
+.team-row span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
