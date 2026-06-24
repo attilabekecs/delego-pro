@@ -51,18 +51,26 @@ function createTaskCard(context, task, currentUser, index, taskCount) {
   const title = task.titleKey ? context.i18n.t(task.titleKey) : task.title;
   const description = task.descriptionKey ? context.i18n.t(task.descriptionKey) : task.description;
   const statusKey = task.status === "in-progress" ? "inProgress" : task.status;
+  const date = formatDueDate(task.dueDate, context.i18n.locale);
 
   card.dataset.priority = task.priority;
-  card.querySelector(".task-meta").textContent = `${context.i18n.t(`status.${statusKey}`)} · ${context.i18n.t("tasks.assigneeCount", { count: assignees.length })}`;
+  card.dataset.status = task.status;
+  card.querySelector(".task-meta").innerHTML = [
+    createMetaChip(context.i18n.t(`status.${statusKey}`), "status"),
+    createMetaChip(context.i18n.t("tasks.dueLabel", { date }), "due"),
+    createMetaChip(context.i18n.t("tasks.assigneeCount", { count: assignees.length }), "people")
+  ].join("");
   card.querySelector("h3").textContent = title;
   card.querySelector(".task-description").textContent = description;
   renderPriorityBadge(context, card, task.priority);
   renderAssigneeAvatars(card, assignees);
   renderTaskActions(context, card, task, currentUser, index, taskCount);
-
-  const date = formatDueDate(task.dueDate, context.i18n.locale);
-  card.querySelector(".due-label").textContent = context.i18n.t("tasks.dueLabel", { date });
+  card.querySelector(".due-label").textContent = assignees.map((user) => user.name).join(", ");
   return card;
+}
+
+function createMetaChip(label, type) {
+  return `<span class="task-chip task-chip-${type}">${label}</span>`;
 }
 
 function renderPriorityBadge(context, card, priority) {

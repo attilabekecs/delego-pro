@@ -28,6 +28,21 @@
     align-items: stretch;
   }
 
+  .task-card {
+    grid-template-columns: 1fr;
+  }
+
+  .task-description,
+  .task-footer,
+  .task-actions {
+    grid-column: 1;
+  }
+
+  .task-actions {
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+
   .metric-grid,
   .form-row {
     grid-template-columns: 1fr;
